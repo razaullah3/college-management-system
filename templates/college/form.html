@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6"><div class="card p-4"><h1 class="h4">{{ title }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Save</button> <a class="btn btn-link" href="{% url 'list' name %}">Cancel</a></form>
+{% if obj %}<hr><div class="d-flex gap-2">
+{% if obj.user %}<form method="post" action="{% url 'reset_password' name obj.pk %}">{% csrf_token %}<button class="btn btn-outline-warning btn-sm">Reset password ({{ obj.user.username }})</button></form>{% endif %}
+<form method="post" action="{% url 'delete' name obj.pk %}" data-confirm="Delete this record? This cannot be undone.">{% csrf_token %}<button class="btn btn-outline-danger btn-sm">Delete</button></form></div>{% endif %}
+</div></div></div>{% endblock %}

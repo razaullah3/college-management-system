@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h1 class="mb-3">Timetable</h1><div class="row g-3">
+{% for day, slots in days %}<div class="col-md-6 col-xl-4"><div class="card p-3 h-100"><h2 class="h5">{{ day }}</h2>
+{% for x in slots %}<div class="border-start border-3 border-warning ps-2 mb-2"><b>{{ x.start|time:"H:i" }} - {{ x.end|time:"H:i" }}</b><br>{{ x.subject.name }} · {{ x.subject.course.code }}<br><span class="small text-muted">{{ x.room }} {{ x.subject.teacher|default:"" }}</span></div>{% empty %}<span class="text-muted">No classes.</span>{% endfor %}</div></div>{% endfor %}</div>{% endblock %}

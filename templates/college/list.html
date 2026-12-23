@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><h1>{{ title }}</h1><div>
+{% if name == 'students' %}<a class="btn btn-outline-primary" href="{% url 'export_students' %}">Export CSV</a>{% endif %}
+<a class="btn btn-primary" href="{% url 'add' name %}">+ Add new</a></div></div>
+<form class="mb-3"><input name="q" value="{{ q }}" placeholder="Search and press Enter"></form>
+<div class="card p-3"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr>{% for h in heads %}<th>{{ h }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for obj, cells in rows %}<tr>{% for c in cells %}<td>{{ c }}</td>{% endfor %}<td class="text-end text-nowrap">
+{% if name == 'students' %}<a class="btn btn-sm btn-outline-success" href="{% url 'result' obj.pk %}">Result</a>{% endif %}
+{% if name == 'fees' and not obj.paid_on %}<form class="d-inline" method="post" action="{% url 'pay_fee' obj.pk %}">{% csrf_token %}<button class="btn btn-sm btn-success">Mark paid</button></form>{% endif %}
+<a class="btn btn-sm btn-outline-secondary" href="{% url 'edit' name obj.pk %}">Edit</a></td></tr>
+{% empty %}<tr><td colspan="9" class="text-muted">Nothing found.</td></tr>{% endfor %}</tbody></table></div>
+{% if page.paginator.num_pages > 1 %}<div class="d-flex justify-content-center gap-3 mt-3">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&q={{ q|urlencode }}">← Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?page={{ page.next_page_number }}&q={{ q|urlencode }}">Next →</a>{% endif %}</div>{% endif %}
+</div>{% endblock %}

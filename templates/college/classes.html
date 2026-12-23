@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1 class="mb-3">Classes</h1><div class="row g-3">
+{% for s in subjects %}<div class="col-md-6 col-xl-4"><div class="card p-3 h-100"><h2 class="h5">{{ s.name }}</h2><div class="text-muted">{{ s.course.code }} · Semester {{ s.semester }} · {{ s.n }} students<br>{{ s.teacher|default:"No teacher" }}</div>
+<div class="mt-3"><a class="btn btn-sm btn-primary" href="{% url 'attendance' s.pk %}">Attendance</a> <a class="btn btn-sm btn-outline-primary" href="{% url 'marks' s.pk %}">Marks</a></div></div></div>
+{% empty %}<p class="text-muted">No subjects assigned.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="mb-3">Dashboard</h1>
+<div class="row g-3 mb-3">{% for label, value in cards %}<div class="col-6 col-lg"><div class="card stat p-3 h-100"><b>{{ value }}</b>{{ label }}</div></div>{% endfor %}</div>
+<div class="row g-3">
+{% if bars %}<div class="col-lg-7"><div class="card p-4 h-100"><h2 class="h5">{{ bar_title }}</h2>{% for name, value in bars %}<div class="d-flex justify-content-between mt-3"><span>{{ name }}</span><b>{{ value }}%</b></div><div class="bar"><i style="width:{{ value }}%"></i></div>{% endfor %}</div></div>{% endif %}
+{% if subjects %}<div class="col-lg-7"><div class="card p-4 h-100"><h2 class="h5">My classes</h2>{% for s in subjects %}<div class="d-flex flex-wrap justify-content-between align-items-center border-bottom py-2"><span>{{ s }}</span><span><a class="btn btn-sm btn-primary" href="{% url 'attendance' s.pk %}">Attendance</a> <a class="btn btn-sm btn-outline-primary" href="{% url 'marks' s.pk %}">Marks</a></span></div>{% endfor %}</div></div>{% endif %}
+<div class="col-lg-5"><div class="card p-4 h-100"><h2 class="h5">📢 Notices</h2>{% for n in notices %}<div class="border-bottom py-2"><b>{{ n.title }}</b><div class="small text-muted">{{ n.date|date:"d M Y" }}</div>{{ n.body }}</div>{% empty %}<p class="text-muted">No notices.</p>{% endfor %}</div></div>
+</div>{% endblock %}

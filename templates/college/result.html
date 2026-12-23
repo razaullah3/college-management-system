@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<div class="card p-4"><h1 class="h4">Result card</h1>
+<p><b>{{ student.name }}</b> · {{ student.roll_no }}<br>{{ student.course.name }} · Semester {{ student.semester }}{% if attendance is not None %} · Attendance {{ attendance }}%{% endif %}</p>
+<table class="table"><thead><tr><th>Subject</th><th>Exam</th><th>Marks</th><th>Grade</th></tr></thead><tbody>
+{% for r in results %}<tr><td>{{ r.subject.name }}</td><td>{{ r.get_exam_display }}</td><td>{{ r.marks }}</td><td><b>{{ r.grade }}</b></td></tr>{% empty %}<tr><td colspan="4">No results yet.</td></tr>{% endfor %}</tbody></table>
+{% if average is not None %}<p><b>Average: {{ average }}%</b></p>{% endif %}
+<div class="d-print-none"><button class="btn btn-primary" data-print>Print / Save as PDF</button></div></div>{% endblock %}
